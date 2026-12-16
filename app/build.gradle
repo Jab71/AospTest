@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// Release keystore is generated locally (keytool) and kept outside the
+// source tree in ../keystore.properties -- see that file. No passwords
+// are hard-coded in the build script itself.
+def keystorePropsFile = rootProject.file("keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystoreProps.load(new FileInputStream(keystorePropsFile))
+}
+
+android {
+    namespace 'com.example.aosptest'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId "com.example.aosptest"
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName "1.0-test"
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropsFile.exists()) {
+                // Relative to the root project: the keystore sits next to
+                // settings.gradle, so no absolute (non-ASCII) path is needed.
+                storeFile rootProject.file('aosptest-release.jks')
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    // Intentionally EMPTY: pure framework code (android.app.Activity,
+    // android.widget.*). No AndroidX, no Material, no Compose.
+}

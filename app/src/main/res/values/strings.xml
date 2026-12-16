@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only strings live here. No styles.xml, no colors.xml by design. -->
+<resources>
+    <string name="app_name">AOSP Test</string>
+
+    <string name="title">Pure AOSP test</string>
+    <string name="subtitle">No custom drawables. System theme, system widgets, system icons only.</string>
+
+    <string name="section_buttons">Buttons (system icons)</string>
+    <string name="btn_add">Add</string>
+    <string name="btn_search">Search</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_help">Help</string>
+
+    <string name="section_icons">System icons (ImageView + @android:drawable)</string>
+    <string name="icon_camera">Camera</string>
+    <string name="icon_location">Location</string>
+    <string name="icon_compass">Compass</string>
+    <string name="icon_info">Info</string>
+    <string name="icon_preferences">Preferences</string>
+    <string name="icon_send">Send</string>
+
+    <string name="section_input">Input controls</string>
+    <string name="edit_hint">Type here (framework EditText)</string>
+    <string name="checkbox_label">Framework CheckBox</string>
+    <string name="switch_label">Framework Switch</string>
+    <string name="radio_a">Radio A</string>
+    <string name="radio_b">Radio B</string>
+    <string name="spinner_label">Framework Spinner:</string>
+
+    <string name="section_system">System interaction</string>
+    <string name="btn_read_settings">Read Settings.System + Build</string>
+    <string name="btn_open_settings">Open system Settings</string>
+
+    <string name="status_initial">Status: nothing pressed yet</string>
+</resources>
